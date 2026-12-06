@@ -47,7 +47,7 @@ return {
 					},
 				},
 			})
-			vim.keymap.set("n", "<leader>e", ":Neotree toggle<CR>", { noremap = true, silent = true })
+			vim.keymap.set("n", "<leader>e", "<cmd>Neotree toggle<CR>", { desc = "Toggle file explorer", silent = true })
 		end,
 	},
 }

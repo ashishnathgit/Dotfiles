@@ -1,20 +1,30 @@
 return {
-
 	"stevearc/conform.nvim",
+	lazy = false, -- Register format-on-save before any formatting key is used.
+	keys = {
+		{
+			"<leader>tf",
+			function()
+				local disabled = not vim.b.format_on_save_disabled
+				vim.b.format_on_save_disabled = disabled
+				vim.notify("Format on save " .. (disabled and "disabled" or "enabled") .. " for this buffer")
+			end,
+			desc = "Toggle format on save for current buffer",
+		},
+	},
 	opts = {
 		formatters_by_ft = {
 			lua = { "stylua" },
-			-- Conform will run multiple formatters sequentially
 			python = { "isort", "black" },
-			-- You can customize some of the format options for the filetype (:help conform.format)
-			rust = { "rustfmt", lsp_format = "fallback" },
-			-- Conform will run the first available formatter
+			rust = { "rustfmt" },
 			javascript = { "prettierd", "prettier", stop_after_first = true },
 		},
-		format_on_save = {
-			-- These options will be passed to conform.format()
-			timeout_ms = 500,
-			lsp_format = "fallback",
-		},
+		default_format_opts = { lsp_format = "fallback" },
+		format_on_save = function(buf)
+			if vim.b[buf].format_on_save_disabled then
+				return
+			end
+			return { timeout_ms = 500 }
+		end,
 	},
 }

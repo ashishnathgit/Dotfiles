@@ -69,7 +69,6 @@ return {
 	"neovim/nvim-lspconfig",
 	dependencies = {
 		{ "williamboman/mason.nvim", opts = {} },
-		"williamboman/mason-lspconfig.nvim",
 		"WhoIsSethDaniel/mason-tool-installer.nvim",
 		{ "j-hui/fidget.nvim", opts = {} },
 		"saghen/blink.cmp",
@@ -96,8 +95,8 @@ return {
 		require("mason-tool-installer").setup({
 			ensure_installed = { "lua-language-server", "stylua" },
 			run_on_start = false,
+			integrations = { ["mason-lspconfig"] = false },
 		})
-		require("mason-lspconfig").setup({ automatic_enable = false })
 
 		vim.lsp.config("*", { capabilities = require("blink.cmp").get_lsp_capabilities() })
 		vim.lsp.enable("lua_ls")

@@ -19,14 +19,13 @@ return {
 				[[   █   █  █      ▄▄           ▄▀   ]],
 			}
 
+			local init_path = vim.fn.fnameescape(vim.fn.stdpath("config") .. "/init.lua")
 			dashboard.section.buttons.val = {
-				dashboard.button("f", "󰈞  Find file", function()
-					require("fzf-lua").files()
-				end),
+				dashboard.button("f", "󰈞  Find file", "<cmd>lua require('fzf-lua').files()<CR>"),
 				dashboard.button("e", "  New file", ":ene <BAR> startinsert<CR>"),
-				dashboard.button("r", "  Recently used files", ":FzfLua oldfiles<CR>"),
-				dashboard.button("t", "  Find text", ":FzfLua live_grep<CR>"),
-				dashboard.button("c", "  Configuration", ":e ~/.config/nvim/init.lua<CR>"),
+				dashboard.button("r", "  Recently used files", "<cmd>lua require('fzf-lua').oldfiles()<CR>"),
+				dashboard.button("t", "  Find text", "<cmd>lua require('fzf-lua').live_grep()<CR>"),
+				dashboard.button("c", "  Configuration", "<cmd>edit " .. init_path .. "<CR>"),
 				dashboard.button("q", "  Quit Neovim", ":qa<CR>"),
 			}
 

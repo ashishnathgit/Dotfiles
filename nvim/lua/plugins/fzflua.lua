@@ -45,5 +45,30 @@ return {
 			end,
 			desc = "[F]ind [K]eymaps",
 		},
+		{
+			"<leader>dd",
+			function()
+				require("fzf-lua").diagnostics_document()
+			end,
+			desc = "Find diagnostics in current buffer",
+		},
+		{
+			"<leader>dw",
+			function()
+				require("fzf-lua").diagnostics_workspace()
+			end,
+			desc = "Find diagnostics across loaded buffers",
+		},
+		{
+			"<leader>gs",
+			function()
+				require("fzf-lua").git_status({
+					cwd = vim.fs.root(0, ".git"),
+					-- Review files without the default stage, unstage, and reset shortcuts.
+					actions = { left = false, right = false, ["ctrl-x"] = false },
+				})
+			end,
+			desc = "Review changed Git files",
+		},
 	},
 }

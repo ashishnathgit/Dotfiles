@@ -1,10 +1,16 @@
 return {
 	"ibhagwan/fzf-lua",
-	-- optional for icon support
-	-- dependencies = { "nvim-tree/nvim-web-devicons" },
-	-- or if using mini.icons/mini.nvim
 	dependencies = { "echasnovski/mini.icons" },
-	opts = {},
+	init = function()
+		local previous_select = vim.ui.select
+		local function select(...)
+			require("fzf-lua")
+			local picker = vim.ui.select
+			return (picker == select and previous_select or picker)(...)
+		end
+		vim.ui.select = select
+	end,
+	opts = { ui_select = {} },
 	keys = {
 		{
 			"<leader>ff",

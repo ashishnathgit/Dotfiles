@@ -6,7 +6,7 @@ return {
 		require("bufferline").setup({
 			options = {
 				mode = "buffers",
-				always_show_bufferline = true,
+				always_show_bufferline = false,
 				diagnostics = "nvim_lsp",
 				offsets = {
 					{

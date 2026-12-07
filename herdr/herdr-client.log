@@ -1,3 +1,0 @@
-2026-12-07T05:37:36.406774Z  INFO herdr::logging: herdr starting event="app.startup" subsystem="client" outcome="started" pid=28616
-2026-12-07T05:37:36.406814Z  INFO herdr::client: connecting to server path=/Users/ashish/.config/herdr/herdr-client.sock
-2026-12-07T05:37:36.449110Z  INFO herdr::client::handshake: endpoint handshake succeeded generation=1 server_version=0.9.5

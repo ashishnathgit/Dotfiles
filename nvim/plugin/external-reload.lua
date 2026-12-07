@@ -8,11 +8,15 @@ local function check_file_changes(buf)
 	vim.cmd.checktime({ args = { tostring(buf) } })
 end
 
--- Neovim already checks on focus return; also check when changing buffers without leaving the pane.
-vim.api.nvim_create_autocmd("BufEnter", {
+-- Supplement Neovim's focus checks when the terminal doesn't report a pane switch.
+vim.api.nvim_create_autocmd({ "BufEnter", "CursorHold" }, {
 	group = vim.api.nvim_create_augroup("UserExternalReload", { clear = true }),
-	desc = "Check the entered file for external changes",
+	desc = "Check for external file changes on buffer entry or normal-mode idle",
 	callback = function(event)
+		-- Don't interrupt idle review with a conflict prompt; buffer entry and manual checks still warn.
+		if event.event == "CursorHold" and vim.bo[event.buf].modified then
+			return
+		end
 		check_file_changes(event.buf)
 	end,
 })

@@ -70,7 +70,7 @@ nvim/
 
 | Keys | Action |
 | --- | --- |
-| `Space e`, `-` | Toggle Neo-tree; open the parent directory in floating Oil. |
+| `Space e`, `-` | Toggle Neo-tree; open the parent directory in floating Oil. Neo-tree does not expand folders as you switch buffers: use `:Neotree reveal` to locate the current file. `node_modules`, `dist`, and `build` are hidden by default; press `H` in the sidebar to show filtered items. |
 | `Space ff`, `Space fg`, `Space fc` | Find files, grep text, or find Neovim config files. File and text search start from the current working directory. |
 | `Space fh`, `Space fk` | Search help and keymaps. |
 | `gd`, `grr`, `gI`, `gD`, `K` | Definition, references, implementation, declaration, and hover when supported. |

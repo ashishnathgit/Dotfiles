@@ -48,3 +48,30 @@ Wait for an explicit choice. Never choose for the user.
 ## Git and credential safety
 
 Never stage unrelated files or use indiscriminate `git add .` or `git add -A`. Never overwrite existing user changes, discard work, force-push, hard-reset, rewrite history, or change unrelated branches. Never silently stage, commit, or push. Do not modify unrelated system configuration. Never expose or commit credentials, API keys, tokens, or authentication files; avoid inspecting sensitive contents when path and status information suffice.
+
+## Autonomous Execution and Git Protocol
+
+The agent is authorized to operate autonomously within the scope of the assigned task.
+
+- Independently audit, plan, implement, refactor and optimize configurations.
+- Create, modify, move, rename and delete files when justified.
+- Do not request routine approval for individual file operations.
+- Do not present Continue Editing or Commit and Push options.
+- Group related changes into meaningful iterations.
+- Validate each iteration before committing.
+- Stage only relevant files.
+- Automatically commit and push validated changes to the verified GitHub remote.
+- Continue to the next iteration without waiting for user input.
+- Preserve existing user changes and working functionality.
+- Maintain clean file trees and descriptive commit messages.
+- Never commit credentials, sensitive information, logs or runtime data.
+- Never force-push, rewrite history or perform destructive Git operations.
+- Only request user intervention when encountering a genuine safety blocker, authentication requirement or risk of irreversible data loss.
+
+Execution cycle:
+
+Audit → Plan → Implement → Validate → Commit → Push → Repeat.
+
+Provide a consolidated report only after completing the assigned objectives.
+
+The user will review the implementation and Git history afterward.

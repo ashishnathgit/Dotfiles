@@ -1,0 +1,59 @@
+{
+  "version": 3,
+  "workspaces": [
+    {
+      "id": "w6",
+      "custom_name": null,
+      "identity_cwd": "/Users/ashish/.config",
+      "public_pane_numbers": {
+        "7": 2,
+        "6": 1
+      },
+      "next_public_pane_number": 7,
+      "public_tab_numbers": [
+        1
+      ],
+      "next_public_tab_number": 4,
+      "tabs": [
+        {
+          "custom_name": null,
+          "layout": {
+            "Split": {
+              "direction": "Horizontal",
+              "ratio": 0.5,
+              "first": {
+                "Pane": 6
+              },
+              "second": {
+                "Pane": 7
+              }
+            }
+          },
+          "panes": {
+            "7": {
+              "cwd": "/Users/ashish/.config",
+              "agent_session": {
+                "source": "herdr:pi",
+                "agent": "pi",
+                "kind": "path",
+                "value": "/Users/ashish/.pi/agent/sessions/--Users-ashish-.config--/2026-12-07T05-42-50-488Z_01a24f06-b978-72e6-80a9-d58d8901a78b.jsonl"
+              }
+            },
+            "6": {
+              "cwd": "/Users/ashish/.config"
+            }
+          },
+          "zoomed": false,
+          "focused": 6,
+          "root_pane": 6
+        }
+      ],
+      "active_tab": 0
+    }
+  ],
+  "active": 0,
+  "selected": 0,
+  "sidebar_width": null,
+  "sidebar_section_split": null,
+  "collapsed_space_keys": []
+}

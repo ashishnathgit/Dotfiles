@@ -3,6 +3,9 @@
 # https://github.com/craftzdog/dotfiles/tree/656d89c6431d835d25d11e99c5114629ddaa48cf/dot_config/ghostty/themes
 theme = Solarized Dark - Vivid
 
+# Workspace manager
+initial-command = herdr
+
 # Font
 font-family = PlemolJP Console NF
 font-size = 14

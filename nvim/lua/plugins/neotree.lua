@@ -17,6 +17,7 @@ return {
 				retain_hidden_root_indent = false, -- Flushes text completely to the left
 
 				filesystem = {
+					hijack_netrw_behavior = "disabled", -- Let Oil handle directory buffers.
 					-- Keep the tree stable when switching files; :Neotree reveal locates the current file.
 					follow_current_file = { enabled = false },
 					filtered_items = {

@@ -4,6 +4,7 @@
 tmux/plugins/
 
 # Herdr generates these per machine; keep its configuration tracked.
+/herdr/herdr.log
 /herdr/herdr-*.log
 /herdr/herdr*.sock
 /herdr/herdr.sock.agent

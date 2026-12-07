@@ -3,6 +3,13 @@ return {
 	lazy = false, -- Register format-on-save before any formatting key is used.
 	keys = {
 		{
+			"<leader>cf",
+			function()
+				require("conform").format()
+			end,
+			desc = "Format current file",
+		},
+		{
 			"<leader>tf",
 			function()
 				local disabled = not vim.b.format_on_save_disabled

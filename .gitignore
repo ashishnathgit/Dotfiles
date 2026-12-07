@@ -1,9 +1,13 @@
 .DS_Store
 
+# GitHub CLI machine-local account and authentication state.
+/gh/hosts.yml
+
 # Installed by TPM, not tracked
 tmux/plugins/
 
 # Herdr generates these per machine; keep its configuration tracked.
+/herdr/.plugins.lock
 /herdr/herdr.log
 /herdr/herdr-*.log
 /herdr/herdr*.sock

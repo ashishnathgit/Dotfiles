@@ -17,8 +17,10 @@ return {
 				retain_hidden_root_indent = false, -- Flushes text completely to the left
 
 				filesystem = {
-					follow_current_file = {
-						enabled = true,
+					-- Keep the tree stable when switching files; :Neotree reveal locates the current file.
+					follow_current_file = { enabled = false },
+					filtered_items = {
+						hide_by_name = { ".DS_Store", "thumbs.db", "node_modules", "dist", "build" },
 					},
 					use_libuv_file_watcher = true,
 

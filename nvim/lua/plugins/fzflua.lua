@@ -10,7 +10,25 @@ return {
 		end
 		vim.ui.select = select
 	end,
-	opts = { ui_select = {} },
+	opts = function()
+		local defaults = require("fzf-lua.defaults").defaults
+		local fd_excludes, rg_excludes = {}, {}
+		for _, dir in ipairs({ "node_modules", "dist", "build" }) do
+			fd_excludes[#fd_excludes + 1] = "--exclude " .. vim.fn.shellescape(dir .. "/")
+			rg_excludes[#rg_excludes + 1] = "--glob " .. vim.fn.shellescape("!**/" .. dir .. "/**")
+		end
+		local ignore_rg = table.concat(rg_excludes, " ")
+
+		return {
+			ui_select = {},
+			files = {
+				fd_opts = defaults.files.fd_opts .. " " .. table.concat(fd_excludes, " "),
+				rg_opts = ignore_rg .. " " .. defaults.files.rg_opts,
+			},
+			-- Keep fzf-lua's trailing -e immediately before the search pattern.
+			grep = { rg_opts = ignore_rg .. " " .. defaults.grep.rg_opts },
+		}
+	end,
 	keys = {
 		{
 			"<leader>ff",
